@@ -3,6 +3,8 @@ import { VotingCard } from '@/components/contests/voting-card';
 import { Button } from '@/components/ui/button';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 
 export default async function VotingPage({ searchParams }: { searchParams: { eventId?: string, q?: string } }) {
     const eventId = searchParams.eventId;
@@ -28,8 +30,27 @@ export default async function VotingPage({ searchParams }: { searchParams: { eve
         return <div className="p-8 text-center text-white/50">Voting is not enabled for this event.</div>;
     }
 
+    // Determine Current User (Session or Mock)
+    const session = await getServerSession(authOptions);
+    let currentUserId = session?.user?.id;
+
+    // Dev Mock fallback
+    if (!currentUserId && process.env.NODE_ENV === 'development') {
+        // Logic assumes 'nguyen.van.a' or first non-admin user is the "current user" browsing for demo
+        const mockUser = await prisma.user.findFirst({ where: { isAdmin: false } });
+        currentUserId = mockUser?.id;
+    }
+
+    // Get current user vote to mark "isVoted"
+    let userVoteCandidateId = null;
+    if (currentUserId) {
+        const vote = await prisma.submissionVote.findFirst({
+            where: { contestId: contest.id, voterId: currentUserId }
+        });
+        userVoteCandidateId = vote?.candidateId;
+    }
+
     // Fetch Candidates (Users)
-    // Logic: In real app, maybe only 'nominated' users? For now, fetch all non-admin users.
     const query = searchParams.q || '';
     const candidates = await prisma.user.findMany({
         where: {
@@ -50,14 +71,14 @@ export default async function VotingPage({ searchParams }: { searchParams: { eve
     });
 
     const voteMap = new Map();
-    votes.forEach(v => voteMap.set(v.candidateId, v._count._all));
+    votes.forEach((v: any) => voteMap.set(v.candidateId, v._count._all));
 
     // Determine Top 3 for Leaderboard
-    // ... (Simple sort on client/server)
-    const candidatesWithVotes = candidates.map(c => ({
+    const candidatesWithVotes = candidates.map((c: any) => ({
         ...c,
-        voteCount: voteMap.get(c.id) || 0
-    })).sort((a, b) => b.voteCount - a.voteCount);
+        voteCount: voteMap.get(c.id) || 0,
+        isVoted: c.id === userVoteCandidateId
+    })).sort((a: any, b: any) => b.voteCount - a.voteCount);
 
     const top3 = candidatesWithVotes.slice(0, 3);
     const rest = candidatesWithVotes.slice(3);
@@ -119,18 +140,19 @@ export default async function VotingPage({ searchParams }: { searchParams: { eve
 
             {/* All Candidates Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {rest.map(user => (
+                {candidatesWithVotes.map((user: any) => (
                     <VotingCard
                         key={user.id}
+                        contestId={contest.id}
                         candidate={{
                             id: user.id,
                             fullName: user.fullName,
                             department: user.department,
-                            voteCount: user.voteCount
+                            voteCount: user.voteCount,
+                            isVoted: user.isVoted
                         }}
                     />
                 ))}
-                {/* Also render top 3 in grid if list is small? No, keep separate */}
             </div>
         </div>
     )
