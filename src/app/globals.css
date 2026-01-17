@@ -1,26 +1,90 @@
+/* Import Fonts first */
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* User Theme (Dark Luxury) */
+  --primary: #107058;
+  --primary-hover: #0D5C48;
+  --accent: #C5A059;
+  --accent-hover: #B08D4C;
+  --background-dark: #121416;
+  --surface-dark: #1D1E21;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+
+  /* Admin Theme */
+  --admin-primary: #1f66ad;
+  --admin-bg: #f6f7f8;
+  --admin-text: #0f141a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+
+  --color-background-dark: var(--background-dark);
+  --color-surface-dark: var(--surface-dark);
+
+  --font-display: 'Epilogue', sans-serif;
+  --font-admin: 'Manrope', sans-serif;
+
+  --shadow-glow-teal: 0 0 20px rgba(16, 112, 88, 0.4);
+  --shadow-glow-gold: 0 0 15px rgba(197, 160, 89, 0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .glass-panel {
+    background-color: rgba(29, 30, 33, 0.7);
+    backdrop-filter: blur(12px);
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-panel-light {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(229, 231, 235, 1);
+  }
+
+  .glow-teal:hover {
+    box-shadow: var(--shadow-glow-teal);
+  }
+
+  .text-gradient-gold {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #C5A059, #E5C079);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Epilogue', sans-serif;
+  background-color: var(--background-dark);
+  color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }

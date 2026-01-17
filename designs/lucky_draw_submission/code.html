@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HTSC Event Portal - Lucky Draw</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#107058",
+                        "accent-gold": "#C5A059",
+                        "background-light": "#f4f2f0",
+                        "background-dark": "#111214",
+                        "card-dark": "#1D1E21",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(29, 30, 33, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-teal:focus-within {
+            box-shadow: 0 0 20px rgba(16, 112, 88, 0.2);
+            border-color: #107058;
+        }
+        .bento-inner {
+            background: linear-gradient(145deg, #1d1e21 0%, #151619 100%);
+        }
+        .status-pulse {
+            box-shadow: 0 0 0 0 rgba(149, 198, 186, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(149, 198, 186, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(149, 198, 186, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(149, 198, 186, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white">celebration</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-none tracking-tight">HTSC Portal</h2>
+<span class="text-[10px] text-primary font-bold tracking-widest uppercase">Internal Staff</span>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-white/60 hover:text-white text-sm font-medium transition-colors" href="#">Event Details</a>
+<a class="text-white/60 hover:text-white text-sm font-medium transition-colors" href="#">Gallery</a>
+<a class="text-white/60 hover:text-white text-sm font-medium transition-colors" href="#">Leaderboard</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/70 hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="h-10 w-px bg-white/10 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-white">Alex Rivera</p>
+<p class="text-[11px] text-white/50 uppercase tracking-wider">Engineering Dept</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-primary/30" data-alt="Staff member profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtjMNmTFeGDpBvhGS9rr0cVSpxsz-Yl35Pj3KyGVKLqhlkNEJ6M4EGnlJzoPSRUqGnLyY7Eyv7BWqEnqyg6Ska0WMh0kE0XkV46h0tsXKz1tHA_j2QdlfCWI4eFkwpaPFCjRbUF0RsMzCcmVizPj1NliV-wqxgEHHG_NcGYqXnlNg3dtX1s98cqwPSRozukGkxvzEaqE68Cw1Adg8OpPEaoNysuwaCFz8CCEd1BkpnuKUo3Ur7PDFEdWjNrAwPmO5Nh6nDhhzzGv4');"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="lg:col-span-3 flex flex-col gap-6">
+<div class="glass-card rounded-xl p-6">
+<h3 class="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Active Contests</h3>
+<div class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 border border-primary/30 text-white group transition-all" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">casino</span>
+<span class="text-sm font-semibold">Lucky Draw</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-white/60 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">apparel</span>
+<span class="text-sm font-medium">Best Dressed</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-white/60 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">star</span>
+<span class="text-sm font-medium">Talent Show</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-white/60 hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">confirmation_number</span>
+<span class="text-sm font-medium">Raffle Results</span>
+</a>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 bg-gradient-to-br from-primary/20 to-transparent">
+<h4 class="text-white font-bold mb-2">Grand Prize</h4>
+<p class="text-white/60 text-xs leading-relaxed mb-4">Win an all-expenses-paid trip for two to the Swiss Alps or the latest MacBook Pro M3 Max.</p>
+<div class="w-full aspect-video rounded-lg bg-cover bg-center mb-4" data-alt="Luxurious holiday destination visual" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXErjISQ8guKw9--Jvw-hAPwIAQ1MkYy5b6VD0xWDnu1xuFXk8gdP2jFquIX-iGFWyuCGS0C3iaoANi-7G2jMbnbt8jIcaZOxNdr0L_J_7N9XqvUOKhmJf7Zom0ZqLBHMq7QLYT47zZyrk9AfxKqXyCmREhOJ-4juiDCh3bE0WYcZ_OzhZN84GL9SCJa4W7-yjBXWdhZQ8G2xRA3fh79MGEm00hPhuQtKuIV9nbSTxq5W02iO8v2dR6ENsaZ5OeJWs76qvm0EcV-0');"></div>
+<button class="w-full py-2 text-xs font-bold text-primary border border-primary/40 rounded-lg hover:bg-primary hover:text-white transition-all">View All Prizes</button>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Page Heading Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 bg-accent-gold/20 text-accent-gold text-[10px] font-black uppercase tracking-widest rounded">Featured Event</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-black text-white tracking-tight leading-none">The Grand Year-End <br/><span class="text-primary">Lucky Draw</span></h1>
+<p class="text-white/50 max-w-xl text-sm leading-relaxed">Submit your participation social media link for a chance to win premium prizes. The winners will be announced live during the Gala Dinner.</p>
+</div>
+<button class="flex items-center gap-2 px-6 h-12 bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 transition-all group">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:rotate-12">gavel</span>
+<span class="text-sm font-bold">View Rules</span>
+</button>
+</div>
+<!-- Bento Style Form Card -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Submission Form (Span 2) -->
+<div class="md:col-span-2 bento-inner rounded-xl p-8 border border-white/5 shadow-2xl space-y-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">edit_square</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">Participation Form</h3>
+<p class="text-xs text-white/40 leading-none">Complete all fields to qualify</p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-400/10 border border-slate-400/20">
+<div class="w-2 h-2 rounded-full bg-slate-400/60 status-pulse"></div>
+<span class="text-[10px] font-bold text-white/60 uppercase tracking-tighter">Not yet submitted</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Input: Submission Link -->
+<div class="space-y-2 group">
+<label class="text-[11px] font-bold text-white/50 uppercase tracking-widest pl-1">Social Participation Link</label>
+<div class="relative flex items-center glow-teal transition-all rounded-xl border border-white/10 bg-black/20 overflow-hidden">
+<div class="pl-4 text-white/30">
+<span class="material-symbols-outlined text-xl">link</span>
+</div>
+<input class="w-full bg-transparent border-none text-white focus:ring-0 px-4 py-4 text-sm placeholder:text-white/20" placeholder="https://instagram.com/p/..." type="url"/>
+<div class="pr-4 hidden md:block">
+<span class="text-[10px] font-bold text-primary/50 uppercase">Required</span>
+</div>
+</div>
+<p class="text-[10px] text-white/30 pl-1">Share the URL of your event post with #HTSCYearEnd2024</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Input: Lucky Number -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-white/50 uppercase tracking-widest pl-1">Your Lucky Number</label>
+<div class="relative flex items-center glow-teal transition-all rounded-xl border border-white/10 bg-black/20 overflow-hidden">
+<div class="pl-4 text-accent-gold">
+<span class="material-symbols-outlined text-xl">stars</span>
+</div>
+<input class="w-full bg-transparent border-none text-white focus:ring-0 px-4 py-4 text-sm font-bold tracking-widest" max="99" min="0" type="number" value="77"/>
+<div class="pr-4 text-white/20 text-xs italic">00-99</div>
+</div>
+</div>
+<!-- Display: Deadline -->
+<div class="flex items-center gap-4 p-4 rounded-xl border border-accent-gold/20 bg-accent-gold/5">
+<div class="w-10 h-10 rounded-lg bg-accent-gold/20 flex items-center justify-center text-accent-gold">
+<span class="material-symbols-outlined">alarm</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] font-bold text-accent-gold uppercase tracking-widest">Deadline</p>
+<p class="text-sm font-bold text-white">Tonight, 8:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-white/40">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-[11px]">Submission cannot be edited after deadline.</span>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest px-10 py-4 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span>Submit Entry</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+<!-- Side Panels (Rules & Info) -->
+<div class="flex flex-col gap-6">
+<!-- Rules Panel -->
+<div class="glass-card rounded-xl p-6 border border-white/5 flex-1">
+<h4 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">rule</span>
+                                Contest Rules
+                            </h4>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<div class="mt-1 w-1 h-1 rounded-full bg-primary"></div>
+<p class="text-xs text-white/60 leading-relaxed">Maximum one entry per verified staff member.</p>
+</li>
+<li class="flex gap-3">
+<div class="mt-1 w-1 h-1 rounded-full bg-primary"></div>
+<p class="text-xs text-white/60 leading-relaxed">Post must include the official event hashtag.</p>
+</li>
+<li class="flex gap-3">
+<div class="mt-1 w-1 h-1 rounded-full bg-primary"></div>
+<p class="text-xs text-white/60 leading-relaxed">Profile must be public for validation during the draw.</p>
+</li>
+<li class="flex gap-3">
+<div class="mt-1 w-1 h-1 rounded-full bg-primary"></div>
+<p class="text-xs text-white/60 leading-relaxed">Winners must be present at the venue to claim prizes.</p>
+</li>
+</ul>
+</div>
+<!-- Status Recap -->
+<div class="bento-inner rounded-xl p-6 border border-white/5">
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Latest Update</p>
+<p class="text-xs text-white/70">Awaiting your first submission for this contest.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background-dark bg-cover" data-alt="Staff participant avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBmGjYc6nZf7CWxVD4A4sMTFvQyvOusNh3Q5F6uM7bGvvhy3pjlJSpBf2iNkzN3R-2hKvtDjxzkB3ianuttH1dLEeYlkZdnvXyEPWX7QteXp0XOwqkaU74Im0ezHGzbswQCCglWXmk4vVbJ84fYi01pzm9PLRpwhYUop8eUKe8pAllD81a6xHBH_dn8aIZQRoxN5C01Rr0XmuKUvOGe4amHIVMYNxa1rbOUbheEdjVEyqbqDcdoheIMsQWnhY6XszCWqNzKGB5a6KA');"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background-dark bg-cover" data-alt="Staff participant avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCI8dPFRvTPCGCmjNabJg1nXgOJaLA4psfmmrd_UdccfGxICHnpWEReZ1W1HVc-5lT0Xf73bLmtJk5i-N3WHQH_3LWtYPeMptSqWo5Ux3LgsfZG8pCjjCz6qmfz5Tp6MHc9G_vOYrOyuJbo9RE-5qEoeRYTEpcwvpVF-7QYnFccMoC_xmrhhxBXNXFcWPXuxJ0zv0z2jYZsv2HqZfdQsjr8-oUDsTwIytrgXJDNol9yXxBrRguZSmXZU63pMiqtHuX1FSEO_L0P_bQ');"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background-dark bg-slate-800 flex items-center justify-center text-[10px] font-bold text-white">+42</div>
+</div>
+<span class="text-[10px] font-bold text-primary">Joined by peers</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Section: Recent Winners (Historical Context) -->
+<div class="pt-10">
+<h2 class="text-xl font-bold text-white mb-6">Last Year's Lucky Winners</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover" data-alt="Previous winner avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcd8sxK46Rpj4tf9rcAx_3MvkJOamb4Ifxbhkx2CLozXqEKqRr6-fJlu4ot6kzN8YMSOxtWtn2Nd4akcaHSewFPr6A9o0U6BIb1KbRpZ8d1Y2xejEIzQnrjvJPPpkXHRGqaWNW0ReqUn_h-aLqJVLLNNVjG7TI-8kBU0d5bllfwolTwf03OZK9d5Mm75EinOPD-xV0-Xyolw4YIxZdlsLPL8fGBMaWyc9zJJn2ODpM3AFPoOL0wvUJTlnhYW-qCiI41bnvYcHL3l0');"></div>
+<div>
+<p class="text-xs font-bold text-white">Sarah Tan</p>
+<p class="text-[10px] text-accent-gold font-medium">iPhone 15 Pro</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover" data-alt="Previous winner avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1TV_7M2pPubrd4po2WUnk9Fawpw5qQnNgkzCk--9UKdpUvHOSzgMCxT6OhroY-TmP2UxHfTNUTKonWV2HFzeCRSMSe_f0Rm3UXTIai_plP1WbLjkXaqjKbX6QYtXgQYGhq6y5Nhb-CHtL7PRPfAwyba1M_KtgOrmCfob4W_90BZwcJf6n4dae_vFao2MwRruWMz-VuPPG4715RZARI65K01vOFB3_VSUWFN6QJlX6TmMr5cJrnK3p_bt6EJ84o2y6s3TOURLJ-Sk');"></div>
+<div>
+<p class="text-xs font-bold text-white">James Lim</p>
+<p class="text-[10px] text-accent-gold font-medium">Dyson Airwrap</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover" data-alt="Previous winner avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAGDNJIX6OvVslVe_orp0G3yvvSEGvFDcmNRm0iFXFfLZD2ZFw7HlIce9ASRyg-WqCuRoGJ8aLg7-B374mS8uv6a41HJfQwCqUbKzrLJ9HdTyI0OImkCLa8aG8GRv_r1_RX6N7fpo7T5PNDld3UMDXwTJOOpr3CVlL6HOABnG5Wqh2G1ErEU5GjOmQD7fejTDzZCVcN75s9fJdf1jYCcE1NRBLue8NrTsh3T6YKsIbuIULWbNdV6faIFX5XbilkJ7BDPZhfCrkjzs4');"></div>
+<div>
+<p class="text-xs font-bold text-white">Wei Zhang</p>
+<p class="text-[10px] text-accent-gold font-medium">Sony WH-1000XM5</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover" data-alt="Previous winner avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZFwoBkXCuwLb_dVf5qTqOPOHBsbCA6qP6wqwF8jCDn2iRba61KmI0fGcRZwxve57Qrke5vwrvgafjDrUL4CG9hUHTm3EnIlIX4VPhbRMjOKHiizg5b0uyFOkFm8BO2y5bVxH891wuKprymfBgEap7LLrbccCY84T2DCZkCG3aEwK2K-3rWUxix_kpfx7MoEgrh3_uvSougGdmCA_-bExc33TqPxwdmDsiZ58tU3Jm16M-bl9GitK95-bBpUOC6ITo8xlk6tV3Zoo');"></div>
+<div>
+<p class="text-xs font-bold text-white">Emily Cho</p>
+<p class="text-[10px] text-accent-gold font-medium">Nintendo Switch</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-20 border-t border-white/5 py-12">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<p class="text-xs text-white/30">Secure Internal Portal. Unauthorized access is prohibited.</p>
+</div>
+<div class="flex items-center gap-8">
+<a class="text-[10px] font-bold text-white/20 uppercase tracking-widest hover:text-white transition-colors" href="#">Support</a>
+<a class="text-[10px] font-bold text-white/20 uppercase tracking-widest hover:text-white transition-colors" href="#">Privacy</a>
+<a class="text-[10px] font-bold text-white/20 uppercase tracking-widest hover:text-white transition-colors" href="#">HTSC Global</a>
+</div>
+<p class="text-xs text-white/30">© 2024 HTSC Event Management Team</p>
+</div>
+</footer>
+</body></html>

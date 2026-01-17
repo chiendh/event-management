@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Contest Configuration - HTSC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f66ad",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121920",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0f141a] dark:text-white antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-[#e8edf2] dark:border-gray-800 bg-white dark:bg-background-dark flex flex-col shrink-0">
+<div class="p-6 border-b border-[#e8edf2] dark:border-gray-800 flex items-center gap-3">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-sm font-bold leading-none tracking-tight">HTSC Admin</h1>
+<p class="text-[11px] text-[#537393] uppercase font-bold mt-1 tracking-wider">Event Management</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#537393] hover:bg-[#e8edf2] dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">grid_view</span>
+<p class="text-sm font-semibold">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary cursor-pointer">
+<span class="material-symbols-outlined font-variation-fill">trophy</span>
+<p class="text-sm font-bold">Contests</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#537393] hover:bg-[#e8edf2] dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-semibold">Participants</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#537393] hover:bg-[#e8edf2] dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<p class="text-sm font-semibold">Live Feed</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#e8edf2] dark:border-gray-800">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#537393] hover:bg-[#e8edf2] dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-semibold">Portal Settings</p>
+</div>
+</div>
+</nav>
+<div class="p-4 border-t border-[#e8edf2] dark:border-gray-800">
+<div class="flex items-center gap-3 p-2 bg-[#f8fafb] dark:bg-gray-900 rounded-lg">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Admin user avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqAIE5A3Eo5hpUiRkThm8GSGTeiqc8adj4mBX0BHwsHWHZO9e4OwvzSFvZ-UTGmySGBhpn-CdtmBrWCuTZz9D1RPyGKBHNjPUaZ3d87TJ0Wc_WxT4BL05AOpeXqDN_RtxMFPLrzliha842CMrBxQmDzTMBOyc77XsJbevmqwXdB-ATWWCTDjRzqbo2x8nJMcfdrsWd4yEVBO3Gyvaq9fRKTIa2X0AeM1Cl6Hzc2HVOlq4bKomZXQOFENnwQ1pPgB9WDgX9t_NMucU')"></div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Alex Morgan</p>
+<p class="text-[10px] text-[#537393] truncate">Super Admin</p>
+</div>
+<span class="material-symbols-outlined text-sm text-[#537393]">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+<!-- Top Bar -->
+<header class="h-16 border-b border-[#e8edf2] dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-10">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#537393] text-xl">search</span>
+<input class="w-full bg-[#f0f2f5] dark:bg-gray-900 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-[#537393]" placeholder="Search contests or rules..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#537393] hover:bg-[#e8edf2] dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Create Contest</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+<!-- Page Heading -->
+<div class="mb-8">
+<h2 class="text-3xl font-black tracking-tight text-[#0f141a] dark:text-white">Contest Configuration</h2>
+<p class="text-[#537393] mt-1 text-base">Schedule and customize Year End Party 2024 modules.</p>
+</div>
+<!-- Filters/Tabs -->
+<div class="flex gap-2 mb-6 border-b border-[#e8edf2] dark:border-gray-800 pb-px">
+<button class="px-4 py-2 text-sm font-bold border-b-2 border-primary text-primary">All Contests (8)</button>
+<button class="px-4 py-2 text-sm font-medium text-[#537393] hover:text-[#0f141a] dark:hover:text-white transition-colors">Active</button>
+<button class="px-4 py-2 text-sm font-medium text-[#537393] hover:text-[#0f141a] dark:hover:text-white transition-colors">Scheduled</button>
+<button class="px-4 py-2 text-sm font-medium text-[#537393] hover:text-[#0f141a] dark:hover:text-white transition-colors">Drafts</button>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1: Lucky Draw -->
+<div class="bg-white dark:bg-gray-900 border border-[#e8edf2] dark:border-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-40 bg-cover bg-center relative" data-alt="Lucky draw celebration graphic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfpqkK-Apxtqx7SeUStJZfISIkbKGCeWohOLGFtHRpfzSq5-qxpvz4o5nwrIvTKscfuM6ck-y40pWJsB9l7YWOX0Sh5Td2S_jHT7yP-tgMa1tQH3e5y4VGQdkloiO3tSmB2P_NIIC1i3ovGktztWOAtIQJ0EbFWZtPtnQOGbgzzEit7g8thQXEmpTvFj-YDWaWrgywPWR1uDrD9P3f58w-jhZshtWrX5ntIBq4bStVkl_xbNG1hHlfzFwNIzc4KLbGjIQl0NKbUDc')">
+<div class="absolute top-4 right-4 bg-green-500/90 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded">Active</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-[#0f141a] dark:text-white">Lucky Draw 2024</h3>
+<p class="text-xs text-[#537393] flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                        Dec 20, 19:00 - 22:00
+                                    </p>
+</div>
+<div class="size-10 bg-[#f0f2f5] dark:bg-gray-800 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">redeem</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-xs">
+<span class="text-[#537393]">Participants</span>
+<span class="font-bold">452 Joined</span>
+</div>
+<div class="w-full bg-[#f0f2f5] dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-white transition-all">Configure Module</button>
+</div>
+</div>
+<!-- Card 2: Most Liked Employee -->
+<div class="bg-white dark:bg-gray-900 border border-[#e8edf2] dark:border-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-40 bg-cover bg-center relative" data-alt="Social voting illustration" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnohQIn5gcrxSCxHkqMBFcpcXI66E2zhU6pxj1vz3gs59JWXtNVY-wTHq0scEXf86YOYKFDv67-qJ75LO9bQGVarkMfvA5F1N3s4tVA2rhGu89l2I2nw_NgMkVwi4guL-gRSr4ifuiwVvW1W9I9Se8oeBzewc-ruc_-v7W0_G4s8ihuERHsNRXT-5SRrCNlX3NPpGt3490OUnBFQYAQIZWjucGuA1Tll7MzOGxnePHjOmlOQ6jU3-riPtvE-h-6ADuaF9TFXjIWxs')">
+<div class="absolute top-4 right-4 bg-gray-400 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded">Disabled</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-[#0f141a] dark:text-white">Most Liked Employee</h3>
+<p class="text-xs text-[#537393] flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                        Dec 15 - Dec 22
+                                    </p>
+</div>
+<div class="size-10 bg-[#f0f2f5] dark:bg-gray-800 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-xs">
+<span class="text-[#537393]">Votes Cast</span>
+<span class="font-bold">0 Active</span>
+</div>
+<div class="w-full bg-[#f0f2f5] dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary/30 h-full w-0"></div>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-white transition-all">Configure Module</button>
+</div>
+</div>
+<!-- Card 3: Best Performer -->
+<div class="bg-white dark:bg-gray-900 border border-[#e8edf2] dark:border-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-40 bg-cover bg-center relative" data-alt="Trophy and stars graphic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTgf8tfvaMhiOuRLjme2MR6Wumuj2QYI-nk3t_pbjHv44yyHjbgHSMpXpegn15tyICyuBfJDVXP8n79nxYOrSSKP-zkzl-bXqQ3zaaVENHbfDaAZrw1ALtkia1up-9FoBBDT1JT77B-oKm_g_Z-rmywmXbnTVG8c5naH4Rro9QJl0wPzbR78sq_GeHYHDKHbaFJntOVTkpnf317tutWO1E_L0V6dRod2WjUW593419zltYSg8vP8-zTRudGsWoyAOg0uiubGhz-jE')">
+<div class="absolute top-4 right-4 bg-green-500/90 text-white text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded">Active</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-[#0f141a] dark:text-white">Best Performer Award</h3>
+<p class="text-xs text-[#537393] flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                        Dec 20, 21:00
+                                    </p>
+</div>
+<div class="size-10 bg-[#f0f2f5] dark:bg-gray-800 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">stars</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-xs">
+<span class="text-[#537393]">Nominees</span>
+<span class="font-bold">12 Selected</span>
+</div>
+<div class="w-full bg-[#f0f2f5] dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-full"></div>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-white transition-all">Configure Module</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Configuration Overlay Panel (Right Sidebar Side Drawer Style) -->
+<div class="absolute inset-y-0 right-0 w-[480px] bg-white dark:bg-gray-900 shadow-2xl border-l border-[#e8edf2] dark:border-gray-800 transform transition-transform z-20 flex flex-col">
+<div class="p-6 border-b border-[#e8edf2] dark:border-gray-800 flex items-center justify-between">
+<div>
+<h3 class="text-xl font-black text-[#0f141a] dark:text-white">Module Configuration</h3>
+<p class="text-sm text-[#537393]">Lucky Draw 2024</p>
+</div>
+<button class="p-2 hover:bg-[#f0f2f5] dark:hover:bg-gray-800 rounded-lg text-[#537393]">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-8 no-scrollbar">
+<!-- Basic Info -->
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-bold text-[#0f141a] dark:text-white mb-2 block">Contest Name</span>
+<input class="w-full rounded-lg border-[#e8edf2] dark:border-gray-800 dark:bg-gray-800 focus:border-primary focus:ring-primary text-sm font-medium" type="text" value="Lucky Draw 2024"/>
+</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="block">
+<span class="text-sm font-bold text-[#0f141a] dark:text-white mb-2 block">Start Date &amp; Time</span>
+<input class="w-full rounded-lg border-[#e8edf2] dark:border-gray-800 dark:bg-gray-800 focus:border-primary focus:ring-primary text-sm font-medium" type="datetime-local" value="2024-12-20T19:00"/>
+</label>
+<label class="block">
+<span class="text-sm font-bold text-[#0f141a] dark:text-white mb-2 block">End Date &amp; Time</span>
+<input class="w-full rounded-lg border-[#e8edf2] dark:border-gray-800 dark:bg-gray-800 focus:border-primary focus:ring-primary text-sm font-medium" type="datetime-local" value="2024-12-20T22:00"/>
+</label>
+</div>
+</div>
+<!-- Status Toggle -->
+<div class="bg-[#f8fafb] dark:bg-gray-800 p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-[#0f141a] dark:text-white">Active Status</p>
+<p class="text-xs text-[#537393]">Toggle visibility to staff portal</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<!-- Rules Editor -->
+<div>
+<span class="text-sm font-bold text-[#0f141a] dark:text-white mb-2 block">Contest Rules &amp; Instructions</span>
+<div class="border border-[#e8edf2] dark:border-gray-800 rounded-lg overflow-hidden">
+<div class="bg-[#f8fafb] dark:bg-gray-800 px-3 py-2 border-b border-[#e8edf2] dark:border-gray-800 flex gap-2">
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-sm">format_bold</span></button>
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-sm">format_italic</span></button>
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-sm">format_list_bulleted</span></button>
+</div>
+<textarea class="w-full border-none focus:ring-0 text-sm p-4 dark:bg-gray-900" placeholder="Describe how staff can participate..." rows="6">1. All employees registered in the system are eligible.
+2. Draws will occur every 30 minutes.
+3. Winners must be present to claim their prize.
+4. One prize per person limit applies.</textarea>
+</div>
+</div>
+<!-- Advanced Config -->
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-bold text-[#0f141a] dark:text-white mb-2 block">Participant Limit</span>
+<input class="w-full rounded-lg border-[#e8edf2] dark:border-gray-800 dark:bg-gray-800 focus:border-primary focus:ring-primary text-sm font-medium" type="number" value="1000"/>
+</label>
+<div class="flex items-center gap-2">
+<input class="rounded text-primary focus:ring-primary" id="anon" type="checkbox"/>
+<label class="text-xs text-[#537393] font-medium" for="anon">Allow anonymous entries (where applicable)</label>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 border-t border-[#e8edf2] dark:border-gray-800 bg-[#f8fafb] dark:bg-gray-900 grid grid-cols-2 gap-4">
+<button class="py-3 px-4 rounded-lg border border-[#e8edf2] dark:border-gray-700 text-sm font-bold text-[#0f141a] dark:text-white hover:bg-white dark:hover:bg-gray-800 transition-colors">Cancel Changes</button>
+<button class="py-3 px-4 rounded-lg bg-primary text-white text-sm font-bold hover:shadow-lg hover:shadow-primary/20 transition-all">Save Configuration</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

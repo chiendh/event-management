@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HTSC Portal LDAP Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#107058",
+                        "accent-gold": "#D9B167",
+                        "background-light": "#f4f2f0",
+                        "background-dark": "#121416",
+                        "surface-dark": "#1D1E21",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .celebratory-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(217, 177, 103, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .soft-glow {
+            box-shadow: 0 0 40px -10px rgba(16, 112, 88, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-center celebratory-pattern transition-colors duration-300">
+<!-- Top Navigation Placeholder (Hidden or Minimal for Login) -->
+<header class="fixed top-0 w-full px-8 py-6 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg shadow-lg">
+<svg class="size-6 text-white" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0045 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-white font-bold tracking-tight text-xl uppercase hidden md:block">HTSC</span>
+</div>
+</header>
+<main class="w-full max-w-[480px] px-6">
+<!-- Login Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl soft-glow overflow-hidden border border-zinc-200 dark:border-zinc-800">
+<!-- Decorative Top Border -->
+<div class="h-1.5 w-full bg-gradient-to-r from-primary via-accent-gold to-primary"></div>
+<div class="p-8 md:p-12">
+<!-- Branding & Title -->
+<div class="text-center mb-10">
+<h1 class="text-zinc-900 dark:text-white text-3xl font-bold tracking-tight mb-2 font-display">
+                        Portal Login
+                    </h1>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">celebration</span>
+<p class="text-primary text-xs font-semibold uppercase tracking-widest">Year End Party 2024</p>
+</div>
+</div>
+<!-- Form Section -->
+<form class="space-y-6" onsubmit="return false;">
+<!-- Username Field -->
+<div class="flex flex-col gap-2">
+<label class="text-zinc-600 dark:text-zinc-400 text-sm font-medium px-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">person</span>
+                            LDAP Username
+                        </label>
+<input class="w-full rounded-lg bg-zinc-50 dark:bg-background-dark border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600" placeholder="e.g. jdoe_htsc" type="text"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<label class="text-zinc-600 dark:text-zinc-400 text-sm font-medium px-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">lock</span>
+                            Password
+                        </label>
+<input class="w-full rounded-lg bg-zinc-50 dark:bg-background-dark border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600" placeholder="••••••••" type="password"/>
+</div>
+<!-- Sign In Action -->
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 flex items-center justify-center gap-2 mt-4">
+                        Sign In
+                        <span class="material-symbols-outlined text-xl">login</span>
+</button>
+</form>
+<!-- Support Footer inside Card -->
+<div class="mt-8 pt-8 border-t border-zinc-100 dark:border-zinc-800 text-center">
+<p class="text-zinc-500 dark:text-zinc-500 text-xs">
+                        Authorized Personnel Only
+                    </p>
+</div>
+</div>
+</div>
+<!-- Footer Contact Info -->
+<footer class="mt-8 text-center px-4">
+<p class="text-zinc-500 dark:text-zinc-500 text-sm leading-relaxed">
+                Issues logging in? <br class="md:hidden"/> 
+                Contact IT Support at <span class="text-primary font-medium">ext. 8888</span> or 
+                <a class="underline hover:text-primary transition-colors" href="mailto:support@htsc.com">support@htsc.com</a>
+</p>
+</footer>
+</main>
+<!-- Visual Accents -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
+<!-- Background subtle image/pattern hint -->
+<div class="fixed inset-0 pointer-events-none opacity-5 dark:opacity-10 z-[-1] overflow-hidden">
+<div class="absolute -top-24 -right-24 size-96 bg-primary rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-24 -left-24 size-96 bg-accent-gold rounded-full blur-[100px]"></div>
+</div>
+</body></html>

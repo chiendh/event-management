@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HTSC Admin - Event Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#107058",
+                        "accent-gold": "#C5A059",
+                        "background-light": "#f4f2f0",
+                        "background-dark": "#111214",
+                        "surface-dark": "#1D1E21",
+                        "border-dark": "#2E3035",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+        .soft-glow:hover {
+            box-shadow: 0 0 15px rgba(16, 112, 88, 0.3);
+        }
+        .bento-card {
+            background-color: #1D1E21;
+            border: 1px solid #2E3035;
+            transition: all 0.3s ease;
+        }
+        .sidebar-active {
+            background: linear-gradient(90deg, rgba(16, 112, 88, 0.15) 0%, rgba(16, 112, 88, 0) 100%);
+            border-left: 3px solid #107058;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111214;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E3035;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E4045;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-background-light dark:bg-background-dark border-r border-slate-200 dark:border-border-dark flex flex-col h-screen sticky top-0 z-50">
+<div class="p-8 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">diamond</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">HTSC Admin</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-widest font-semibold">Event Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="text-xs font-bold text-slate-400 dark:text-slate-500 px-4 py-2 uppercase tracking-widest">General</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg sidebar-active text-primary" href="#">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+<span class="font-medium">Event Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">military_tech</span>
+<span class="font-medium">Contest Config</span>
+</a>
+<div class="pt-6 text-xs font-bold text-slate-400 dark:text-slate-500 px-4 py-2 uppercase tracking-widest">Insights</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">monitoring</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-6 border-t border-slate-200 dark:border-border-dark">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold soft-glow transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">support_agent</span>
+<span>System Support</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Top Navigation Bar -->
+<header class="h-20 border-b border-slate-200 dark:border-border-dark px-8 flex items-center justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-40">
+<div class="flex items-center gap-6 flex-1">
+<label class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-surface-dark border-none rounded-xl pl-11 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary transition-all text-slate-900 dark:text-white placeholder:text-slate-500" placeholder="Search events, years or status..." type="text"/>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-surface-dark text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-border-dark mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none dark:text-white">Admin User</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Super Admin</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="Admin user profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZ2kNqu09OYPiAgdhhHnTfUnRdWOc7XL0JXuuo_vEt2B_fg-QGmuwfhM5m-lukEQ39k5tkahpmOPrs_JWY2QUvGpuTkaSzMUBkToc4WobAKvsOIoR9_B552cCyTB5cEs-PvQxbL3azcyrzm_rE5C2i2c9eVvWSnxisF1msk5XQ8rK6_J4r_e-1Qyqj6fzCkFMQqNQh7Q7lcb_hSsEwPg7Ljd8kfeuhgV0UwD5pYM-NRELMtFfg4Hl2fjlhaw25NHIVVUdty61G-1U')"></div>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<div class="p-8 max-w-[1400px] mx-auto w-full">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div class="space-y-2">
+<h2 class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">Event Management</h2>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-light">Oversee and organize HTSC Year End Party initiatives.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-3.5 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
+<span class="material-symbols-outlined">add_circle</span>
+                    Create New Event
+                </button>
+</div>
+<!-- Dashboard Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bento-card p-6 rounded-2xl flex items-center justify-between group cursor-default">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-widest mb-1">Total Events</p>
+<h3 class="text-3xl font-bold dark:text-white">12</h3>
+<p class="text-emerald-500 text-sm font-bold flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +8% from last year
+                        </p>
+</div>
+<div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">celebration</span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-2xl flex items-center justify-between group cursor-default border-primary/30">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-widest mb-1">Active Now</p>
+<h3 class="text-3xl font-bold dark:text-white">02</h3>
+<p class="text-slate-400 text-sm font-medium mt-2 italic">Currently live portal</p>
+</div>
+<div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">sensors</span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-2xl flex items-center justify-between group cursor-default">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-widest mb-1">Archived</p>
+<h3 class="text-3xl font-bold dark:text-white">10</h3>
+<p class="text-emerald-500 text-sm font-bold flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12% historical data
+                        </p>
+</div>
+<div class="size-14 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-400 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+</div>
+</div>
+<!-- Events Table Card -->
+<div class="bento-card rounded-2xl overflow-hidden shadow-2xl">
+<div class="px-8 py-6 border-b border-slate-200 dark:border-border-dark flex items-center justify-between bg-slate-50/50 dark:bg-white/[0.02]">
+<h3 class="text-xl font-bold dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+                        Historical &amp; Current Events
+                    </h3>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 text-sm font-bold text-slate-500 hover:text-primary transition-colors">Export CSV</button>
+<button class="size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-400 hover:text-white hover:bg-slate-700">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-slate-400 dark:text-slate-500 uppercase text-xs tracking-widest font-bold">
+<th class="px-8 py-5 font-bold">Year</th>
+<th class="px-8 py-5 font-bold">Event Title</th>
+<th class="px-8 py-5 font-bold">Status</th>
+<th class="px-8 py-5 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors group">
+<td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-medium">2024</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center" data-alt="Event thumbnail for Night of Stars" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAsTeyKfTkb3tXEaM_v14eMdfU6gWZEwktb2YGju3_DqDOltYsBBHeTTc0ncseQQLxJB8KPljsV_B5357oP5QXk_3Lj9HZI6FSdq-NrClfLIe6lpRjzYNNtfIP-pUHEGvXTZ56VRj8PeMOIYoUzURFLk-6k2tkG9HPpCvBWWZAXwYWHIbsIs1s0oHAhtJe9zpnxdWHwQPjdsl41yF8Y6K3AeVunmEr4RMjQhNcNZm5q4XQv_BIHYUyg4j3KwH_sasNy3KjWVVP70B4')"></div>
+<div>
+<p class="font-bold dark:text-white text-lg">HTSC: A Night of Stars</p>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-tighter">Grand Ballroom, JW Marriott</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+<span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-400 hover:text-primary transition-all" title="Edit Event">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-all" title="Delete Event">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-accent-gold/10 text-slate-400 hover:text-accent-gold transition-all" title="More Options">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors group">
+<td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-medium">2023</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center grayscale opacity-60" data-alt="Event thumbnail for Global Horizons" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPhLf7e_qOYjsgNJSg3ckAA8y78T7ZcGX5Mp6AJsfMpwdHHbnvKZZaCxfMNyHQN4Of5EaXX4vVryLfZGBikBSLPW05dXlJ_AgenhAZUqBIkZCh4thN80ueTzSDTvf4KJKPBYkApXGVjrt7wBC5-M5LAyhACJQwYky8VhiUskOowhP-yzEeu4Nb_2QWBYw1qeCHTz0mRQ_xh-cxfYPDf9KXJmYEkSOwVfm9jdYdhPoBZKn6W9cr9lKLLqurfHlLpsTdtueG-hs8oaE')"></div>
+<div>
+<p class="font-bold dark:text-white text-lg">Global Horizons YEP</p>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-tighter">Virtual &amp; Decentralized</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">
+                                        Archived
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-accent-gold/10 text-slate-400 hover:text-accent-gold transition-all">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors group">
+<td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-medium">2022</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center grayscale opacity-60" data-alt="Event thumbnail for Innovating Together" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiAb9tvkYqLb1CPxYG_56zEY7t6qRvQ8F8fsNKmNeEEqHzYaIC5AmSxUlkJ0BXR7krOEe8oikMMNJ3fLT1xO5piMbOiPwthP0I3_ghIm3pYdECdf4XY5ycEtdSod1K65Tho61dQY5Ld5yDJ0di_9gesBwLav_lnA2bPpEmIji8PyVKiEtHjLyg08Uuc2hdeXGhXKVV_arthv3-uosveSohs_ZFsv8v4PGM8o6mxlYjDjV1hY_jopmSqibN0Mlpkw8tR14EcJZTUfg')"></div>
+<div>
+<p class="font-bold dark:text-white text-lg">Innovating Together</p>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-tighter">Sky Garden Arena</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">
+                                        Archived
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-accent-gold/10 text-slate-400 hover:text-accent-gold transition-all">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-white/[0.01] transition-colors group">
+<td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-medium">2021</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center grayscale opacity-60" data-alt="Event thumbnail for Digital Future" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuBqJrqUZQ2xJ74kcsjYgybXCBfZhBQBUo5eF4Qimuzv78geMHX6DI-TuAXE2NuUjlQYC_ohjcguQi5VqKE4bJQmFBbhquMWyAdwyvoRD8WEiUvnpQnYVnbp08ZtIQzQZf19vVOcm_zV4aJgMJdwTPYRlce9Q2UA9aFmHobnZmbRgOlkD3OY_5qtbA2yWGPUXeq9zbwXRDlfvn7Q7WK7q6OAygU54gC9g_Dw-stO3w3DCxeloihkbZRMcbIYKd5e-RSTkkUIW810k')"></div>
+<div>
+<p class="font-bold dark:text-white text-lg">Digital Future Gala</p>
+<p class="text-xs text-slate-500 mt-1 uppercase tracking-tighter">HTSC Head Office Hall</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">
+                                        Archived
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-accent-gold/10 text-slate-400 hover:text-accent-gold transition-all">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 border-t border-slate-200 dark:border-border-dark flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
+<p>Showing 1-4 of 12 events</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded border border-slate-200 dark:border-border-dark hover:bg-slate-100 dark:hover:bg-surface-dark transition-all disabled:opacity-30" disabled="">Previous</button>
+<button class="size-8 rounded flex items-center justify-center bg-primary text-white font-bold">1</button>
+<button class="size-8 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-surface-dark transition-all">2</button>
+<button class="size-8 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-surface-dark transition-all">3</button>
+<button class="px-3 py-1.5 rounded border border-slate-200 dark:border-border-dark hover:bg-slate-100 dark:hover:bg-surface-dark transition-all">Next</button>
+</div>
+</div>
+</div>
+<!-- Footer Decorative -->
+<footer class="mt-12 text-center pb-12">
+<p class="text-slate-500 dark:text-slate-600 text-xs uppercase tracking-[0.2em] font-bold">© 2024 HTSC Corporate Events Division</p>
+</footer>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HTSC Lucky Draw Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#12a1a1",
+                        "accent-lime": "#A8FF00",
+                        "background-light": "#f2f2f3",
+                        "background-dark": "#0d0d0d",
+                        "cyber-teal": "#244747",
+                        "glass-border": "rgba(18, 161, 161, 0.3)"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cyber-glass {
+            background: rgba(26, 50, 50, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .digital-glow {
+            text-shadow: 0 0 15px rgba(168, 255, 0, 0.6);
+        }
+        .pixel-grid {
+            background-image: radial-gradient(rgba(18, 161, 161, 0.2) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white min-h-screen">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 border-b border-cyber-teal bg-background-dark/80 backdrop-blur-md px-6 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white">casino</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight uppercase">HTSC Year-End Party</h1>
+<p class="text-xs text-primary font-medium tracking-[0.2em] uppercase">Lucky Draw Management</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Export to Excel
+                </button>
+<div class="h-8 w-[1px] bg-cyber-teal mx-2"></div>
+<button class="p-2 text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-white/70 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-accent-lime rounded-full"></span>
+</button>
+<div class="size-10 rounded-full border border-primary/50 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW-CcoIANNibKCkbIdpmR3iViJ26AhqpsxWLr2XW6J6wHvzLiZAmELGht7NoMTGIwLd4lEHwjKNAUWTE7VCIjCI-3raFtgCw_DkHiWSRR4lbIebA250omYWLaTyz7ElR-mpfSf5zb0ZYSy-HyX5M6Eu9iEYDV4ZE36s5IxbOZNKZof48hhaMUs9poO7t6M5vuoIM-w2OMhdB7HXyBDxzl5mgYTCxCxY2VzWlDFN1a1ZHIj93EI6GfgAzdibvkMkDa-acnBkVHCmyM"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Page Title -->
+<div class="mb-8">
+<h2 class="text-4xl font-black uppercase tracking-tight">Draw Command Center</h2>
+<p class="text-primary/70 mt-1">Real-time entry monitoring and winner randomization system.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<!-- Winner Selection Module -->
+<div class="lg:col-span-2 cyber-glass rounded-xl p-8 relative overflow-hidden group">
+<div class="absolute inset-0 pixel-grid opacity-20"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-12">
+<div>
+<span class="text-xs font-bold text-primary tracking-widest uppercase mb-1 block">Live Engine</span>
+<h3 class="text-2xl font-bold">Randomizer Core</h3>
+</div>
+<div class="px-3 py-1 bg-accent-lime/10 border border-accent-lime/30 rounded text-accent-lime text-xs font-bold uppercase animate-pulse">
+                            Ready for Draw
+                        </div>
+</div>
+<div class="flex flex-col items-center justify-center py-10">
+<div class="text-center mb-8">
+<div class="text-6xl md:text-8xl font-black text-accent-lime digital-glow tracking-tighter mb-2">
+                                #84291
+                            </div>
+<div class="text-xl text-white/60 font-medium uppercase tracking-[0.3em]">Alexander Thompson</div>
+</div>
+<button class="group relative px-12 py-5 bg-primary overflow-hidden rounded-xl transition-all hover:scale-105 active:scale-95">
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="relative z-10 flex items-center gap-3 text-lg font-black uppercase tracking-widest">
+<span class="material-symbols-outlined">bolt</span>
+                                Pick Random Winner
+                            </span>
+</button>
+</div>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="flex flex-col gap-6">
+<div class="cyber-glass rounded-xl p-6 border-l-4 border-l-primary">
+<p class="text-sm font-medium text-white/60 uppercase tracking-widest mb-1">Total Entries</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold">1,240</span>
+<span class="text-primary material-symbols-outlined text-3xl">groups</span>
+</div>
+</div>
+<div class="cyber-glass rounded-xl p-6 border-l-4 border-l-accent-lime">
+<p class="text-sm font-medium text-white/60 uppercase tracking-widest mb-1">Winners Picked</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold text-accent-lime">08</span>
+<span class="text-accent-lime material-symbols-outlined text-3xl">emoji_events</span>
+</div>
+</div>
+<div class="cyber-glass rounded-xl p-6 border-l-4 border-l-white/20">
+<p class="text-sm font-medium text-white/60 uppercase tracking-widest mb-1">Prizes Remaining</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-bold">12</span>
+<span class="text-white/40 material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+</div>
+<!-- Manual Selection Panel -->
+<div class="mt-auto p-6 bg-cyber-teal/30 rounded-xl border border-dashed border-primary/30">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/20 rounded">
+<span class="material-symbols-outlined text-primary">person_search</span>
+</div>
+<div>
+<h4 class="font-bold text-white mb-1">Manual Mode</h4>
+<p class="text-sm text-white/50 mb-3">Assign winners based on specific regional or departmental rules.</p>
+<a class="text-sm font-bold text-primary flex items-center gap-1 hover:gap-2 transition-all" href="#">
+                                Select Manually
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Control Bar -->
+<div class="flex flex-col md:flex-row gap-4 items-center justify-between mb-6">
+<div class="relative w-full md:w-96 group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary group-focus-within:text-accent-lime transition-colors">search</span>
+<input class="w-full bg-background-dark border border-cyber-teal rounded-lg pl-10 pr-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary transition-all text-sm" placeholder="Search employee or department..." type="text"/>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<select class="bg-background-dark border border-cyber-teal rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-primary w-full md:w-48">
+<option>All Numbers</option>
+<option>0 - 1000</option>
+<option>1001 - 2000</option>
+<option>2001 - 3000</option>
+</select>
+<button class="flex items-center gap-2 bg-cyber-teal/50 hover:bg-cyber-teal px-4 py-2 rounded-lg text-sm transition-colors border border-cyber-teal">
+<span class="material-symbols-outlined">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="cyber-glass rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-cyber-teal/40 text-xs font-black uppercase tracking-widest text-primary border-b border-cyber-teal">
+<th class="px-6 py-4">Employee Name</th>
+<th class="px-6 py-4">Department</th>
+<th class="px-6 py-4">Submitted Link</th>
+<th class="px-6 py-4">Lucky Number</th>
+<th class="px-6 py-4">Submission Time</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cyber-teal/30">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">JD</div>
+<span class="font-medium">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-white/70">Product Engineering</td>
+<td class="px-6 py-4">
+<a class="text-primary hover:underline flex items-center gap-1 text-sm" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+                                    contest-entry-01.jpg
+                                </a>
+</td>
+<td class="px-6 py-4">
+<span class="bg-background-dark px-2 py-1 rounded border border-cyber-teal font-mono text-accent-lime">#10293</span>
+</td>
+<td class="px-6 py-4 text-white/50 text-sm">Dec 15, 09:42 AM</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/20 rounded-lg text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">MC</div>
+<span class="font-medium">Mark Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-white/70">Global Operations</td>
+<td class="px-6 py-4">
+<a class="text-primary hover:underline flex items-center gap-1 text-sm" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+                                    mark-year-end.pdf
+                                </a>
+</td>
+<td class="px-6 py-4">
+<span class="bg-background-dark px-2 py-1 rounded border border-cyber-teal font-mono text-accent-lime">#04821</span>
+</td>
+<td class="px-6 py-4 text-white/50 text-sm">Dec 15, 10:15 AM</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/20 rounded-lg text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">SL</div>
+<span class="font-medium">Sarah Lee</span>
+</div>
+</td>
+<td class="px-6 py-4 text-white/70">Marketing Design</td>
+<td class="px-6 py-4">
+<a class="text-primary hover:underline flex items-center gap-1 text-sm" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+                                    creative-post.png
+                                </a>
+</td>
+<td class="px-6 py-4">
+<span class="bg-background-dark px-2 py-1 rounded border border-cyber-teal font-mono text-accent-lime">#11552</span>
+</td>
+<td class="px-6 py-4 text-white/50 text-sm">Dec 15, 11:02 AM</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/20 rounded-lg text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">RB</div>
+<span class="font-medium">Robert Brown</span>
+</div>
+</td>
+<td class="px-6 py-4 text-white/70">HR &amp; Admin</td>
+<td class="px-6 py-4">
+<a class="text-primary hover:underline flex items-center gap-1 text-sm" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+                                    submission-rb.docx
+                                </a>
+</td>
+<td class="px-6 py-4">
+<span class="bg-background-dark px-2 py-1 rounded border border-cyber-teal font-mono text-accent-lime">#08831</span>
+</td>
+<td class="px-6 py-4 text-white/50 text-sm">Dec 15, 11:55 AM</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/20 rounded-lg text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-cyber-teal flex items-center justify-between">
+<span class="text-sm text-white/40">Showing 1-4 of 1,240 entries</span>
+<div class="flex gap-2">
+<button class="size-8 rounded bg-cyber-teal/30 flex items-center justify-center hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 rounded bg-primary flex items-center justify-center text-xs font-bold">1</button>
+<button class="size-8 rounded bg-cyber-teal/30 flex items-center justify-center text-xs font-bold hover:bg-primary/20 transition-colors">2</button>
+<button class="size-8 rounded bg-cyber-teal/30 flex items-center justify-center text-xs font-bold hover:bg-primary/20 transition-colors">3</button>
+<button class="size-8 rounded bg-cyber-teal/30 flex items-center justify-center hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Winner Toast -->
+<div class="fixed bottom-8 right-8 cyber-glass border border-accent-lime/50 p-4 rounded-xl flex items-center gap-4 max-w-sm">
+<div class="size-10 bg-accent-lime rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-background-dark font-bold">celebration</span>
+</div>
+<div>
+<h5 class="text-accent-lime font-bold text-sm uppercase">Winner Finalized</h5>
+<p class="text-xs text-white/80">#84291 - Alexander Thompson has been notified via email.</p>
+</div>
+<button class="ml-auto text-white/40 hover:text-white">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</body></html>

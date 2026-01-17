@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HTSC Event Portal Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#107058",
+                        "accent-gold": "#C5A059",
+                        "background-light": "#f4f2f0",
+                        "background-dark": "#121416",
+                        "surface-dark": "#1D1E21",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Epilogue', sans-serif; }
+        .glow-teal:hover { box-shadow: 0 0 20px rgba(16, 112, 88, 0.4); }
+        .glass-panel { background: rgba(29, 30, 33, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 border-b border-white/5 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white">celebration</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight">HTSC Event Portal</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">Internal Staff Only</p>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold text-sm" href="#">Home</a>
+<a class="hover:text-primary transition-colors text-sm font-medium opacity-80 hover:opacity-100" href="#">Events</a>
+<a class="hover:text-primary transition-colors text-sm font-medium opacity-80 hover:opacity-100" href="#">My Submissions</a>
+<div class="h-4 w-px bg-white/10 mx-2"></div>
+<a class="flex items-center gap-1 hover:text-accent-gold transition-colors text-sm font-medium" href="#">
+                    Admin <span class="size-1.5 bg-accent-gold rounded-full"></span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-semibold">Alex Thompson</p>
+<p class="text-[10px] opacity-60">Creative Dept.</p>
+</div>
+<div class="size-10 rounded-full border-2 border-primary/30 p-0.5">
+<img class="rounded-full w-full h-full object-cover" data-alt="Staff profile photo portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ6TkUVNqTijFhVPRv5dn5Utl5dYFnFmqdXlY8oKQ0YF3O5snOExa1id6BvQsKl12_k9VbdSpRrfFUm5q7-5l8y1UQuooGXo6uEG-1azh1iry7EPkRZbe48HRM3BQJcu6LJIUy1V0Pje6dbUQU6-P2N5tkoO_hF03d_8lSfu_JMsqkshT6RM-gjbjrPtNG7YhRfms_Yj5q2L3Xu5Tge13D8tt7I1KOGDCXWUrcmlumXtK99kL6b_Z92n53oTAmIdOijy8S1bqnUhU"/>
+</div>
+</div>
+</div>
+</header>
+<div class="max-w-[1440px] mx-auto px-6 py-8 flex gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-64 shrink-0 hidden lg:flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-white/40 px-4">Timeline</h3>
+<div class="flex flex-col">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 border-l-2 border-primary text-white group rounded-r-xl" href="#">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<span class="font-bold">2025 Current</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-all text-white/50 hover:text-white group border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">history</span>
+<span>2024 Event</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-all text-white/50 hover:text-white group border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">history</span>
+<span>2023 Event</span>
+</a>
+</div>
+</div>
+<div class="mt-auto glass-panel p-6 rounded-2xl border border-primary/20">
+<div class="size-10 bg-accent-gold/20 flex items-center justify-center rounded-lg mb-4">
+<span class="material-symbols-outlined text-accent-gold">support_agent</span>
+</div>
+<h4 class="font-bold text-sm mb-1">Need help?</h4>
+<p class="text-xs text-white/50 mb-4">Contact the organizing committee for event inquiries.</p>
+<button class="w-full py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-bold transition-all">Support Desk</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col gap-8">
+<!-- Hero Banner -->
+<section class="relative overflow-hidden rounded-3xl bg-surface-dark min-h-[440px] flex items-end p-8 md:p-12">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent z-10"></div>
+<img class="w-full h-full object-cover scale-105" data-alt="Luxury ballroom setting with soft bokeh lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7p-J9zulSYT_bw6pBx-Rzu9TcVXMqcu-ogPDCZgXY9LGbb9wDasVrBLYm_QoQHb64K_3X5XPRpcPgWgnxjsCOP44T6ZaJ144RAZdmMS-_TvZZE3GkV9eUiPk6n6CSawqImfc-sWgJ0qGDtyWfHFtdbbGILETNWVIEr9nMCJms_Kn6s1EI6skaNhrHAGxOMUxEFSZ6m5bDltCcQpPM5F6wImfyDNyoPn_Tk8T9OIDeiKYz-x5fJdOizrQGIevphJHQKUp-G_FzUbg"/>
+</div>
+<div class="relative z-20 w-full max-w-3xl flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-primary text-white text-[10px] font-bold uppercase tracking-widest rounded-full self-start mb-2">
+<span class="animate-pulse w-2 h-2 bg-white rounded-full"></span>
+                            Flagship Event
+                        </span>
+<h2 class="text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                            HTSC Year End Party 2025: <br/><span class="text-primary italic">A Night of Excellence</span>
+</h2>
+</div>
+<div class="flex flex-wrap gap-6 text-sm md:text-base font-medium text-white/80">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<span>Dec 15, 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span>6:30 PM - Late</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span>Grand Ballroom, HTSC Tower</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all glow-teal">Register Attendance</button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/10">Full Agenda</button>
+</div>
+</div>
+</section>
+<!-- Countdown Section -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="glass-panel p-6 rounded-2xl text-center">
+<p class="text-4xl font-black text-primary mb-1">12</p>
+<p class="text-xs uppercase tracking-widest text-white/40 font-bold">Days</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl text-center">
+<p class="text-4xl font-black text-primary mb-1">08</p>
+<p class="text-xs uppercase tracking-widest text-white/40 font-bold">Hours</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl text-center">
+<p class="text-4xl font-black text-primary mb-1">45</p>
+<p class="text-xs uppercase tracking-widest text-white/40 font-bold">Minutes</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl text-center">
+<p class="text-4xl font-black text-primary mb-1">30</p>
+<p class="text-xs uppercase tracking-widest text-white/40 font-bold">Seconds</p>
+</div>
+</section>
+<!-- Bento Contests Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Lucky Draw Card -->
+<div class="glass-panel rounded-3xl p-8 border-t-4 border-t-accent-gold flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-bold mb-2">Grand Raffle</h3>
+<p class="text-white/50 text-sm">Enter your magic link and pick your lucky number to win premium prizes.</p>
+</div>
+<span class="material-symbols-outlined text-accent-gold text-4xl">emoji_events</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase tracking-widest font-bold text-white/40 px-1">Social/Project Link</label>
+<input class="w-full bg-white/5 border-white/10 rounded-xl px-4 py-3 text-sm focus:ring-accent-gold focus:border-accent-gold" placeholder="https://..." type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase tracking-widest font-bold text-white/40 px-1">Choose Lucky Number (1-99)</label>
+<div class="flex items-center gap-3">
+<input class="w-24 bg-white/5 border-white/10 rounded-xl px-4 py-3 text-xl font-bold text-accent-gold focus:ring-accent-gold" max="99" min="1" type="number" value="7"/>
+<span class="text-xs text-white/30 italic">Available slots: 42/99</span>
+</div>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-accent-gold hover:bg-accent-gold/90 text-white font-black rounded-xl transition-all uppercase tracking-widest text-xs">Secure My Ticket</button>
+</div>
+<!-- Most Liked Employee Card -->
+<div class="glass-panel rounded-3xl p-8 border-t-4 border-t-primary flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-bold mb-2">Most Liked Employee</h3>
+<p class="text-white/50 text-sm">Nominate and vote for a colleague who went above and beyond this year.</p>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl">favorite</span>
+</div>
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/30">search</span>
+<input class="w-full bg-white/5 border-white/10 rounded-xl pl-12 pr-4 py-3 text-sm focus:ring-primary focus:border-primary" placeholder="Search colleague name..." type="text"/>
+</div>
+<div class="space-y-3 mb-8">
+<!-- Voter Items -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+<div class="flex items-center gap-3">
+<img class="size-10 rounded-full" data-alt="Avatar of Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAorDofV8g280-pdJY6OumPEe-p1fdEZ6BO3a2jxP_q6dDxBSBCJN3elHQnR5F13zAJQeT2ODA74ipiZXoNvuVc6Qx5fRZNqnczdTvJQQadQJUI2Y3PbrSzCkGZ2U0kaQY6X59uYsYcWgLAzhmYteu7t6fmT-FUkLQnJcC27HODe1BCaPSxlumQYrWy822w4MeE5g74v2elyw7BDjAZEW3T_pMquYluwc_JCBp4Q4RNW5Eh9M4VhHrRzBanDCIee6H848z86Ek5L0I"/>
+<div>
+<p class="text-sm font-bold">Sarah Jenkins</p>
+<p class="text-[10px] text-white/40 italic">DevOps Specialist</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-primary">128 votes</span>
+<button class="p-2 bg-primary/20 hover:bg-primary text-primary hover:text-white rounded-lg transition-all">
+<span class="material-symbols-outlined text-sm">thumb_up</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+<div class="flex items-center gap-3">
+<img class="size-10 rounded-full" data-alt="Avatar of Michael Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBBBBepmppr3rjPX8PrTwKAoxp19VDEwgLu0TZCiztM3Nb6j6EFWz8ZdspttFlJQRJ920-gZWqPTn6kgYp74Rf31ckyvn6W7ZjWM0znWWh9bSnLbIk526lPU0Jg-L0OUrKI9LXZqFh8qHufi8QWCBvMElGB3lNJV5gYKJvIaNzD6rZhO0PgpegPYPf_0ApLMiyUNp4Zjemp6Lmn7ApvXZ0Cr64zA4S1O52PUqO7X2lgBkX2z6LQU1XQuevXey0D7hqzRZjI2z4RfI"/>
+<div>
+<p class="text-sm font-bold">Michael Chen</p>
+<p class="text-[10px] text-white/40 italic">Product Manager</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-primary">112 votes</span>
+<button class="p-2 bg-primary/20 hover:bg-primary text-primary hover:text-white rounded-lg transition-all">
+<span class="material-symbols-outlined text-sm">thumb_up</span>
+</button>
+</div>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary hover:bg-primary/90 text-white font-black rounded-xl transition-all uppercase tracking-widest text-xs">View Leaderboard</button>
+</div>
+</section>
+</main>
+</div>
+<!-- Decorative Bottom Footer -->
+<footer class="max-w-[1440px] mx-auto px-6 py-12 border-t border-white/5 mt-12 flex flex-col md:flex-row justify-between items-center gap-8 opacity-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="text-xs font-medium">HTSC Secure Internal Portal © 2024</span>
+</div>
+<div class="flex gap-8">
+<a class="text-[10px] uppercase tracking-widest font-bold" href="#">Privacy Policy</a>
+<a class="text-[10px] uppercase tracking-widest font-bold" href="#">Event Guidelines</a>
+<a class="text-[10px] uppercase tracking-widest font-bold" href="#">Contact Admin</a>
+</div>
+</footer>
+</body></html>
