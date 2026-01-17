@@ -1,6 +1,12 @@
+import 'dotenv/config'
 import { PrismaClient } from '@prisma/client'
+import { Pool } from 'pg'
+import { PrismaPg } from '@prisma/adapter-pg'
 
-const prisma = new PrismaClient()
+const connectionString = `${process.env.DATABASE_URL}`
+const pool = new Pool({ connectionString })
+const adapter = new PrismaPg(pool)
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
   console.log('🌱 Starting database seed...')
@@ -42,7 +48,7 @@ async function main() {
       year: 2026,
       title: 'Tiệc Tất Niên HTSC 2026',
       description: 'A Night of Excellence',
-      bannerUrl: '/images/hero-banner.jpg',
+      bannerUrl: null, // No image in seed
       status: 'ACTIVE',
       eventDate: new Date('2026-12-15T18:30:00'),
       contests: {
@@ -71,31 +77,35 @@ async function main() {
   })
 
   // Mock Submissions
-  const luckyDrawContest = event2026.contests.find(c => c.typeName === 'LUCKY_DRAW')!
-  const votingContest = event2026.contests.find(c => c.typeName === 'FAVORITE_EMPLOYEE')!
+  const luckyDrawContest = event2026.contests.find((c: any) => c.typeName === 'LUCKY_DRAW')
+  const votingContest = event2026.contests.find((c: any) => c.typeName === 'FAVORITE_EMPLOYEE')
 
-  // Lucky Draw Entries
-  await Promise.all(
-    users.slice(0, 3).map((user, index) =>
-      prisma.submissionLucky.create({
-        data: {
-          userId: user.id,
-          contestId: luckyDrawContest.id,
-          linkUrl: `https://facebook.com/share/post-${index}`,
-          luckyNumber: 10 + index,
-        },
-      })
+  if (luckyDrawContest) {
+    // Lucky Draw Entries
+    await Promise.all(
+      users.slice(0, 3).map((user, index) =>
+        prisma.submissionLucky.create({
+          data: {
+            userId: user.id,
+            contestId: luckyDrawContest.id,
+            linkUrl: `https://facebook.com/share/post-${index}`,
+            luckyNumber: 10 + index,
+          },
+        })
+      )
     )
-  )
+  }
 
-  // Voting Entries
-  await prisma.submissionVote.createMany({
-    data: [
-      { voterId: users[0].id, candidateId: users[1].id, contestId: votingContest.id, message: "Best marketer ever!" },
-      { voterId: users[1].id, candidateId: users[2].id, contestId: votingContest.id, message: "Helpful HR" },
-      { voterId: users[2].id, candidateId: users[1].id, contestId: votingContest.id, message: "Good job" }, // User 1 gets 2 votes
-    ]
-  })
+  if (votingContest) {
+    // Voting Entries
+    await prisma.submissionVote.createMany({
+      data: [
+        { voterId: users[0].id, candidateId: users[1].id, contestId: votingContest.id, message: "Best!" },
+        { voterId: users[1].id, candidateId: users[2].id, contestId: votingContest.id, message: "Cool!" },
+        { voterId: users[2].id, candidateId: users[1].id, contestId: votingContest.id, message: "Nice!" },
+      ]
+    })
+  }
 
   console.log('✅ Seed data created successfully')
 }
