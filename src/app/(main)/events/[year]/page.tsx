@@ -7,8 +7,9 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
-export default async function EventPage({ params }: { params: { year: string } }) {
-    const year = parseInt(params.year);
+export default async function EventPage({ params }: { params: Promise<{ year: string }> }) {
+    const { year: yearParam } = await params;
+    const year = parseInt(yearParam);
     if (isNaN(year)) notFound();
 
     const event = await prisma.event.findUnique({
