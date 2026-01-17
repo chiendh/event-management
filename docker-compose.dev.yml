@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database for Development
+  postgres:
+    image: postgres:16-alpine
+    container_name: fullstack-app-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fullstack_app
+    ports:
+      - "0.0.0.0:5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fullstack-dev-network
+
+  # Prisma Studio (optional - for database management)
+  prisma-studio:
+    image: node:20-alpine
+    container_name: fullstack-app-prisma-studio
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "0.0.0.0:5555:5555"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/fullstack_app?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: sh -c "npm install && npx prisma studio --port 5555 --browser none --hostname 0.0.0.0"
+    networks:
+      - fullstack-dev-network
+    profiles:
+      - tools
+
+volumes:
+  postgres_dev_data:
+    driver: local
+
+networks:
+  fullstack-dev-network:
+    driver: bridge
